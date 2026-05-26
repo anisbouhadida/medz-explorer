@@ -28,7 +28,13 @@ import {
 
 type MedicineTableRow = Pick<
   MedicineModel,
-  'id' | 'brandName' | 'internationalCommonDenomination' | 'form' | 'status' | 'origin' | 'laboratoryHolder'
+  | 'id'
+  | 'brandName'
+  | 'internationalCommonDenomination'
+  | 'form'
+  | 'status'
+  | 'origin'
+  | 'laboratoryHolder'
 >;
 
 interface MedicineSearchResult {

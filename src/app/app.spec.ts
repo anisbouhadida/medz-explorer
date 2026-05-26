@@ -5,7 +5,12 @@ import { of } from 'rxjs';
 import { App } from './app';
 import { routes } from './app.routes';
 import { Medicine as MedicineModel, MedicineOrigin, MedicineStatus } from './shared/model/medicine';
-import { Medicine, MedicineConnection, MedicineEdge, PageInfo } from './shared/service/api/medicine';
+import {
+  Medicine,
+  MedicineConnection,
+  MedicineEdge,
+  PageInfo,
+} from './shared/service/api/medicine';
 
 function createPageInfo(overrides: Partial<PageInfo> = {}): PageInfo {
   return {

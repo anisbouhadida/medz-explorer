@@ -8,7 +8,11 @@ import { of } from 'rxjs';
 import { vi } from 'vitest';
 
 import { MedicineSearch } from './medicine-search';
-import { Medicine as MedicineModel, MedicineOrigin, MedicineStatus } from '../../../shared/model/medicine';
+import {
+  Medicine as MedicineModel,
+  MedicineOrigin,
+  MedicineStatus,
+} from '../../../shared/model/medicine';
 import {
   Medicine,
   MedicineConnection,
@@ -63,19 +67,19 @@ function createConnection(edges: MedicineEdge[]): MedicineConnection {
 const medicineApiMock = {
   searchMedicines: vi.fn(
     () =>
-    ({
-      valueChanges: of({
-        loading: false,
-        data: {
-          medicinesSearch: createConnection([
-            {
-              cursor: 'cursor-1',
-              node: createMedicine(),
-            },
-          ]),
-        },
-      }),
-    }) as unknown as ReturnType<Medicine['searchMedicines']>,
+      ({
+        valueChanges: of({
+          loading: false,
+          data: {
+            medicinesSearch: createConnection([
+              {
+                cursor: 'cursor-1',
+                node: createMedicine(),
+              },
+            ]),
+          },
+        }),
+      }) as unknown as ReturnType<Medicine['searchMedicines']>,
   ),
 };
 
@@ -127,7 +131,9 @@ describe('MedicineSearch', () => {
     fixture.detectChanges();
 
     const compiled = fixture.nativeElement as HTMLElement;
-    const button = compiled.querySelector<HTMLButtonElement>('button[aria-label="View medicine details"]');
+    const button = compiled.querySelector<HTMLButtonElement>(
+      'button[aria-label="View medicine details"]',
+    );
 
     button?.click();
 
@@ -143,9 +149,11 @@ describe('MedicineSearch', () => {
       deselectAll: vi.fn(),
     } as unknown as MatSelectionList;
 
-    (component as MedicineSearch & {
-      onLaboratoryHolderChange: (list: MatSelectionList) => void;
-    }).onLaboratoryHolderChange(selectionList);
+    (
+      component as MedicineSearch & {
+        onLaboratoryHolderChange: (list: MatSelectionList) => void;
+      }
+    ).onLaboratoryHolderChange(selectionList);
     await fixture.whenStable();
 
     expect(medicineApiMock.searchMedicines).toHaveBeenLastCalledWith(

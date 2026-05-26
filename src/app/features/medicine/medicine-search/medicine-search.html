@@ -58,7 +58,9 @@
         (selectionChange)="onLaboratoryHolderChange(laboratoryHolder)"
       >
         @for (option of laboratoryHolderOptions(); track option) {
-          <mat-list-option [togglePosition]="'before'" [value]="option">{{ option }}</mat-list-option>
+          <mat-list-option [togglePosition]="'before'" [value]="option">{{
+            option
+          }}</mat-list-option>
         }
       </mat-selection-list>
     }
