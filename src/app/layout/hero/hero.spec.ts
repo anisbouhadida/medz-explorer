@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { provideRouter } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 import { Hero } from './hero';
 
@@ -9,6 +12,7 @@ describe('Hero', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Hero],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Hero);
@@ -18,5 +22,16 @@ describe('Hero', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('links the primary CTA to the medicines route', () => {
+    fixture.detectChanges();
+
+    const link = fixture.debugElement
+      .queryAll(By.directive(RouterLink))
+      .map((debugElement) => debugElement.injector.get(RouterLink))
+      .find((directive) => directive.urlTree?.toString() === '/medicines');
+
+    expect(link).toBeDefined();
   });
 });

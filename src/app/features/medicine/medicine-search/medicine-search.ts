@@ -28,7 +28,7 @@ import {
 
 type MedicineTableRow = Pick<
   MedicineModel,
-  'id' | 'brandName' | 'internationalCommonDenomination' | 'form' | 'status' | 'origin'
+  'id' | 'brandName' | 'internationalCommonDenomination' | 'form' | 'status' | 'origin' | 'laboratoryHolder'
 >;
 
 interface MedicineSearchResult {
@@ -78,6 +78,7 @@ export class MedicineSearch {
   protected readonly MedicineOrigin = MedicineOrigin;
   protected readonly searchQuery = signal('');
   protected readonly selectedOrigin = signal<MedicineOrigin | undefined>(undefined);
+  protected readonly selectedLaboratoryHolder = signal<string | undefined>(undefined);
   protected readonly selectedStatus = signal<MedicineStatus>(MedicineStatus.ACTIVE);
   protected readonly pageSize = signal(20);
 
@@ -108,6 +109,7 @@ export class MedicineSearch {
     params: () => {
       const searchText = this.searchQuery();
       const origin = this.selectedOrigin();
+      const laboratoryHolder = this.selectedLaboratoryHolder();
       const status = this.selectedStatus();
       const stack = this.cursorStack();
       const size = this.pageSize();
@@ -115,6 +117,7 @@ export class MedicineSearch {
       const filter: MedicineSearchFilter = {
         ...(searchText ? { searchText } : {}),
         ...(origin ? { origin } : {}),
+        ...(laboratoryHolder ? { laboratoryHolders: laboratoryHolder } : {}),
         status,
       };
 
@@ -150,6 +153,7 @@ export class MedicineSearch {
                         form: node.form ?? '',
                         status: node.status ?? MedicineStatus.ACTIVE,
                         origin: node.origin ?? MedicineOrigin.MANUFACTURED,
+                        laboratoryHolder: node.laboratoryHolder ?? '',
                       },
                     ]
                   : [],
@@ -171,6 +175,13 @@ export class MedicineSearch {
   });
 
   protected readonly medicines = computed(() => this.medicinesResource.value().rows);
+  protected readonly laboratoryHolderOptions = computed(() => {
+    const holders = this.medicines()
+      .map((medicine) => medicine.laboratoryHolder.trim())
+      .filter((holder) => holder.length > 0);
+
+    return [...new Set(holders)].sort((left, right) => left.localeCompare(right));
+  });
   protected readonly isLoading = computed(() => this.medicinesResource.value().loading);
   protected readonly error = computed(() => this.medicinesResource.value().error);
   private readonly pageInfo = computed(() => this.medicinesResource.value().pageInfo);
@@ -201,6 +212,19 @@ export class MedicineSearch {
 
   protected onStatusSelect(status: MedicineStatus): void {
     this.selectedStatus.set(status);
+    this.cursorStack.set([]);
+    this.currentPageIndex.set(0);
+  }
+
+  protected onLaboratoryHolderChange(list: MatSelectionList): void {
+    const selected = list.selectedOptions.selected;
+    if (selected.length > 1) {
+      const latest = selected[selected.length - 1];
+      list.deselectAll();
+      latest.selected = true;
+    }
+    const current = list.selectedOptions.selected;
+    this.selectedLaboratoryHolder.set(current.length ? (current[0].value as string) : undefined);
     this.cursorStack.set([]);
     this.currentPageIndex.set(0);
   }

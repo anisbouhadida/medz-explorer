@@ -49,13 +49,19 @@
         >Not renewed</a
       >
     </mat-nav-list>
-    <h5 class="text-sm text-(--medz-on-surface-muted) uppercase font-bold mt-6">
-      Laboratory holder
-    </h5>
-    <mat-selection-list #laboratoryHolder>
-      <mat-list-option [togglePosition]="'before'">Manufactured</mat-list-option>
-      <mat-list-option [togglePosition]="'before'">Imported</mat-list-option>
-    </mat-selection-list>
+    @if (laboratoryHolderOptions().length) {
+      <h5 class="text-sm text-(--medz-on-surface-muted) uppercase font-bold mt-6">
+        Laboratory holder
+      </h5>
+      <mat-selection-list
+        #laboratoryHolder
+        (selectionChange)="onLaboratoryHolderChange(laboratoryHolder)"
+      >
+        @for (option of laboratoryHolderOptions(); track option) {
+          <mat-list-option [togglePosition]="'before'" [value]="option">{{ option }}</mat-list-option>
+        }
+      </mat-selection-list>
+    }
   </aside>
   <section class="flex-1 min-w-0">
     @if (isLoading()) {
